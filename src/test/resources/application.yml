@@ -1,0 +1,13 @@
+spring:
+  kafka:
+    bootstrap-servers: localhost:9094
+    consumer:
+      group-id: banking-lab-audit
+    admin:
+      auto-create: false
+    listener:
+      auto-startup: false
+
+banking-lab:
+  kafka:
+    account-events-topic: account-events

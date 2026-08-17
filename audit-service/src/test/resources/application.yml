@@ -1,0 +1,11 @@
+spring:
+  kafka:
+    bootstrap-servers: localhost:9094
+    listener:
+      auto-startup: false
+    consumer:
+      group-id: audit-service
+
+audit:
+  kafka:
+    account-events-topic: account-events

@@ -1,0 +1,7 @@
+target/
+audit-service/
+.git/
+.idea/
+.vscode/
+*.iml
+README.md

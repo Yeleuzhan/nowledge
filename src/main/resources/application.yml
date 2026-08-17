@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: banking-lab
+  kafka:
+    bootstrap-servers: localhost:9094
+    consumer:
+      group-id: banking-lab-audit
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: kz.freedom.pet.bankinglab.*
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+
+server:
+  port: 8080
+
+banking-lab:
+  kafka:
+    account-events-topic: account-events
+
+---
+spring:
+  config:
+    activate:
+      on-profile: docker
+  kafka:
+    bootstrap-servers: kafka:9092

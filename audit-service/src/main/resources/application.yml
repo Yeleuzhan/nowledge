@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: audit-service
+  kafka:
+    bootstrap-servers: localhost:9094
+    consumer:
+      group-id: audit-service
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+
+audit:
+  kafka:
+    account-events-topic: account-events
+
+---
+spring:
+  config:
+    activate:
+      on-profile: docker
+  kafka:
+    bootstrap-servers: kafka:9092
